@@ -19,7 +19,6 @@
   --muted: #9aa7b4;
   --accent: #10b981;
   --accent-hover: #059669;
-  --amber: #f59e0b;
   --link: #38bdf8;
 }
 * { box-sizing: border-box; }
@@ -134,16 +133,15 @@ h1 { font-size: clamp(1.85rem, 3.5vw, 2.6rem); line-height: 1.2; margin: 0 0 14p
   color: var(--muted);
   border: 1px dashed var(--border);
 }
-.bundle {
+.upgrade {
   margin: 40px 0;
   background: linear-gradient(135deg, #17232b 0%, #171d24 100%);
   border: 1px solid rgba(16, 185, 129, 0.45);
   border-radius: 14px;
   padding: 26px;
 }
-.bundle h2 { margin: 0 0 8px; font-size: 1.38rem; }
-.price-tag { font-size: 1.5rem; font-weight: 700; color: var(--amber); margin: 8px 0 12px; }
-.price-tag small { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+.upgrade h2 { margin: 0 0 8px; font-size: 1.38rem; }
+.upgrade p { color: var(--muted); }
 .prose {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -169,7 +167,7 @@ footer {
       <a class="brand" href="/browser-extensions/">Silent <span>Software</span></a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/browser-extensions/">Extensions</a>
-        <a href="/browser-extensions/#bundle">B2B Bundle</a>
+        <a href="/browser-extensions/#upgrade">Lifetime PRO</a>
         <a href="/browser-extensions/privacy/">Privacy</a>
         <a href="/browser-extensions/support/">Support</a>
       </nav>
@@ -270,12 +268,10 @@ footer {
       </article>
     </section>
 
-    <section class="bundle" id="bundle">
-      <div class="eyebrow">Team &amp; Power-User Pack</div>
-      <h2>Silent Software B2B Data Bundle</h2>
-      <div class="price-tag">EUR 19.99 <small>one-time Lifetime PRO key (instead of EUR 59.94 separately)</small></div>
-      <p style="color:var(--muted);margin:0 0 14px">One-time Lifetime PRO license key unlocking all 6 Silent Software browser extensions (Easy Scraper, Lead Extractor, Catalog &amp; Price Exporter, Property Exporter, Review Exporter, Order &amp; Invoice Exporter) across Chrome, Edge &amp; Firefox.</p>
-      <p style="color:var(--muted);margin:0;font-size:0.9rem">Every extension includes a generous free tier (up to 15 records per export) so you can test your exact workflow on Microsoft Edge, Mozilla Firefox, or Chrome before upgrading.</p>
+    <section class="upgrade" id="upgrade">
+      <h2>Upgrade to Lifetime PRO</h2>
+      <p>Try any extension for free. Upgrade with a one-time payment of EUR 9.99 per extension.</p>
+      <p>Open the installed extension, click the key icon, then select <strong>Unlock Unlimited</strong> to buy a license for that extension.</p>
     </section>
   </main>
   <footer>

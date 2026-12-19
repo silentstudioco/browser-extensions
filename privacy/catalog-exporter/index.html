@@ -19,7 +19,6 @@
   --muted: #9aa7b4;
   --accent: #10b981;
   --accent-hover: #059669;
-  --amber: #f59e0b;
   --link: #38bdf8;
 }
 * { box-sizing: border-box; }
@@ -134,16 +133,15 @@ h1 { font-size: clamp(1.85rem, 3.5vw, 2.6rem); line-height: 1.2; margin: 0 0 14p
   color: var(--muted);
   border: 1px dashed var(--border);
 }
-.bundle {
+.upgrade {
   margin: 40px 0;
   background: linear-gradient(135deg, #17232b 0%, #171d24 100%);
   border: 1px solid rgba(16, 185, 129, 0.45);
   border-radius: 14px;
   padding: 26px;
 }
-.bundle h2 { margin: 0 0 8px; font-size: 1.38rem; }
-.price-tag { font-size: 1.5rem; font-weight: 700; color: var(--amber); margin: 8px 0 12px; }
-.price-tag small { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+.upgrade h2 { margin: 0 0 8px; font-size: 1.38rem; }
+.upgrade p { color: var(--muted); }
 .prose {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -169,7 +167,7 @@ footer {
       <a class="brand" href="/browser-extensions/">Silent <span>Software</span></a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/browser-extensions/">Extensions</a>
-        <a href="/browser-extensions/#bundle">B2B Bundle</a>
+        <a href="/browser-extensions/#upgrade">Lifetime PRO</a>
         <a href="/browser-extensions/privacy/">Privacy</a>
         <a href="/browser-extensions/support/">Support</a>
       </nav>
