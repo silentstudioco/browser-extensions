@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://silentstudioco.github.io/browser-extensions/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/easy-scraper/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/lead-extractor/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/catalog-exporter/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/property-exporter/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/review-exporter/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/order-exporter/</loc></url>
   <url><loc>https://silentstudioco.github.io/browser-extensions/privacy/</loc></url>
   <url><loc>https://silentstudioco.github.io/browser-extensions/support/</loc></url>
   <url><loc>https://silentstudioco.github.io/browser-extensions/privacy/easy-scraper/</loc></url>

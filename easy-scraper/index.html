@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Easy Scraper - Export Tables &amp; Search Results | Silent Software</title>
+  <meta name="description" content="Extract tables, search results, and lists to CSV with one click.">
+  <link rel="canonical" href="https://silentstudioco.github.io/browser-extensions/easy-scraper/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Easy Scraper - Export Tables &amp; Search Results | Silent Software">
+  <meta property="og:description" content="Extract tables, search results, and lists to CSV with one click.">
+  <meta property="og:url" content="https://silentstudioco.github.io/browser-extensions/easy-scraper/">
+  <style>:root {
+  --bg: #0f1318;
+  --panel: #171d24;
+  --panel-alt: #1e2630;
+  --border: #2b3644;
+  --text: #e6edf3;
+  --muted: #9aa7b4;
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --link: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(23, 29, 36, 0.92);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  gap: 12px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+.brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 18px; font-size: 0.95rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--text); text-decoration: none; }
+.hero { padding: 52px 0 36px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+h1 { font-size: clamp(1.85rem, 3.5vw, 2.6rem); line-height: 1.2; margin: 0 0 14px; }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 760px; margin: 0 0 24px; }
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+.pillar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.92rem;
+}
+.pillar strong { display: block; color: var(--text); margin-bottom: 4px; }
+.pillar span { color: var(--muted); }
+.section-title { font-size: 1.45rem; margin: 36px 0 16px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card h2 { font-size: 1.18rem; margin: 0 0 8px; }
+.card p { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
+.meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.btn {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  color: var(--text);
+}
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #062218;
+}
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.badge-note {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+}
+.upgrade {
+  margin: 40px 0;
+  background: linear-gradient(135deg, #17232b 0%, #171d24 100%);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 14px;
+  padding: 26px;
+}
+.upgrade h2 { margin: 0 0 8px; font-size: 1.38rem; }
+.upgrade p { color: var(--muted); }
+.prose {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px;
+  margin: 28px 0;
+}
+.prose h2 { font-size: 1.2rem; margin-top: 22px; }
+.prose ul { color: var(--muted); }
+.prose p { color: var(--muted); }
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+  padding: 26px 0 36px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Easy Scraper","applicationCategory":"BusinessApplication","operatingSystem":"Chrome, Microsoft Edge, Firefox","softwareVersion":"1.1.3","description":"Extract tables, search results, and lists to CSV with one click.","url":"https://silentstudioco.github.io/browser-extensions/easy-scraper/","sameAs":["https://microsoftedge.microsoft.com/addons/detail/hdilpjcejfdghgdnlpaknefhgfmikdpk","https://addons.mozilla.org/en-US/firefox/addon/easy-scraper-silent-software/","https://chromewebstore.google.com/detail/oejpnpkomjknngkoppafigbbnkhiclah"],"offers":{"@type":"Offer","price":"0.00","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/browser-extensions/">Silent <span>Software</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/browser-extensions/">Extensions</a>
+        <a href="/browser-extensions/#upgrade">Lifetime PRO</a>
+        <a href="/browser-extensions/privacy/">Privacy</a>
+        <a href="/browser-extensions/support/">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><a href="/browser-extensions/">Silent Software Extensions</a></div>
+      <h1>Easy Scraper - Export Tables &amp; Search Results</h1>
+      <p class="lead">Extract tables, search results, and lists to CSV with one click.</p>
+      <div class="meta">Version v1.1.3 | Minimal MV3 permissions (activeTab, scripting) | 6 UI languages (EN, LT, DE, ES, FR, PL) | Free up to 15 rows/click</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/hdilpjcejfdghgdnlpaknefhgfmikdpk" rel="noopener">Install on Microsoft Edge</a>
+        <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/easy-scraper-silent-software/" rel="noopener">Install on Firefox</a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/oejpnpkomjknngkoppafigbbnkhiclah" rel="noopener">Install on Chrome</a>
+        <a class="btn" href="/browser-extensions/privacy/easy-scraper/">Privacy Policy</a>
+      </div>
+    </section>
+
+    <div class="prose">
+<p>Easy Scraper is a fast, lightweight, and privacy-first browser extension that extracts HTML tables, Google Search organic results, and repeating web lists into clean CSV files or Excel-ready clipboard data with a single click.</p>
+<p>Whether you are researching competitors, collecting leads from search results, or exporting financial and Wikipedia tables into spreadsheets, Easy Scraper detects structured data on the active page automatically.</p>
+<h2>Key Features</h2>
+<ul><li><strong>Automatic Data Detection</strong>: Instantly recognizes standard HTML tables (&lt;table&gt;), Google Search organic results (Title, URL, Description), and repeating product or article cards.</li><li><strong>1-Click CSV Download</strong>: Export extracted rows directly to a UTF-8 CSV file compatible with Microsoft Excel, Google Sheets, LibreOffice, and databases.</li><li><strong>1-Click Copy to Clipboard</strong>: Copy structured data in TSV format and paste (Ctrl+V) straight into Excel, Google Sheets, or Notion without downloading files.</li><li><strong>Minimalist Icon-First Dark UI</strong>: Distraction-free interface with an optional built-in legend supporting English, Lithuanian, German, Spanish, French, and Polish.</li><li><strong>Local and private</strong>: Page data stays in your browser. No tracking or analytics. PRO activation is optional.</li><li><strong>Free and PRO exports</strong>: Export up to 15 data rows per click. Table headers don&#39;t count toward that limit. A one-time Lifetime PRO license unlocks unlimited rows.</li></ul>
+<h2>How to Use</h2>
+<ol><li>Open any webpage containing a table, search results, or a list of items.</li><li>Click the Easy Scraper icon in your browser toolbar to see the number of detected rows.</li><li>Click &quot;CSV&quot; to download the file or the Copy icon to copy the table to your clipboard.</li></ol>
+      <h2>Local-First Architecture &amp; Privacy</h2>
+      <p>Easy Scraper processes visible webpage elements strictly inside your browser memory when you click the toolbar icon. Zero page content or browsing history is ever uploaded to external servers. Read the full <a href="/browser-extensions/privacy/easy-scraper/">Easy Scraper Privacy Policy</a>.</p>
+      <h2>Common B2B Workflows</h2>
+      <p>table to csv | export web table | scrape search results | copy page data | list to csv | csv exporter | web data scraper</p>
+    </div>
+
+    <section class="upgrade" id="upgrade">
+      <h2>Upgrade Easy Scraper to Lifetime PRO</h2>
+      <p>Export up to 15 rows per click for free forever, or unlock unlimited exports with a one-time payment of EUR 9.99 per extension.</p>
+      <p>Open the installed extension, click the key icon, then select <strong>Unlock Unlimited</strong> to buy a license for that extension.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Silent Software - Independent B2B Browser Tooling Studio. Local-first tools with zero page-data uploads.</p>
+      <p>Public Studio Support: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a> | <a href="/browser-extensions/privacy/">Privacy Policies</a> | <a href="/browser-extensions/support/">Support &amp; FAQ</a></p>
+    </div>
+  </footer>
+</body>
+</html>
