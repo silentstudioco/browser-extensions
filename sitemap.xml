@@ -7,6 +7,14 @@
   <url><loc>https://silentstudioco.github.io/browser-extensions/property-exporter/</loc></url>
   <url><loc>https://silentstudioco.github.io/browser-extensions/review-exporter/</loc></url>
   <url><loc>https://silentstudioco.github.io/browser-extensions/order-exporter/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/openapi-excel/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/dmarc-inspector/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/openapi-excel/openapi-to-excel-data-dictionary/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/openapi-excel/oas2-json-to-xlsx-offline/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/openapi-excel/openapi-v1-v2-breaking-change-diff/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/dmarc-inspector/dmarc-xml-to-excel/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/dmarc-inspector/dmarc-spoofing-audit-checklist/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/dmarc-inspector/rfc-7489-alignment-guide/</loc></url>
   <url><loc>https://silentstudioco.github.io/browser-extensions/privacy/</loc></url>
   <url><loc>https://silentstudioco.github.io/browser-extensions/support/</loc></url>
   <url><loc>https://silentstudioco.github.io/browser-extensions/privacy/easy-scraper/</loc></url>
@@ -15,4 +23,6 @@
   <url><loc>https://silentstudioco.github.io/browser-extensions/privacy/property-exporter/</loc></url>
   <url><loc>https://silentstudioco.github.io/browser-extensions/privacy/review-exporter/</loc></url>
   <url><loc>https://silentstudioco.github.io/browser-extensions/privacy/order-exporter/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/privacy/openapi-excel/</loc></url>
+  <url><loc>https://silentstudioco.github.io/browser-extensions/privacy/dmarc-inspector/</loc></url>
 </urlset>

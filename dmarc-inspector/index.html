@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DMARC Report Inspector &amp; Audit - XML, GZ &amp; Excel | Silent Software</title>
+  <meta name="description" content="Inspect DMARC XML, GZ &amp; ZIP aggregate reports locally, spot spoofing IPs, and export 5-sheet Excel &amp; A4 PDF audits.">
+  <link rel="canonical" href="https://silentstudioco.github.io/browser-extensions/dmarc-inspector/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DMARC Report Inspector &amp; Audit - XML, GZ &amp; Excel | Silent Software">
+  <meta property="og:description" content="Inspect DMARC XML, GZ &amp; ZIP aggregate reports locally, spot spoofing IPs, and export 5-sheet Excel &amp; A4 PDF audits.">
+  <meta property="og:url" content="https://silentstudioco.github.io/browser-extensions/dmarc-inspector/">
+  <style>:root {
+  --bg: #0f1318;
+  --panel: #171d24;
+  --panel-alt: #1e2630;
+  --border: #2b3644;
+  --text: #e6edf3;
+  --muted: #9aa7b4;
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --link: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(23, 29, 36, 0.92);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  gap: 12px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+.brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 18px; font-size: 0.95rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--text); text-decoration: none; }
+.hero { padding: 52px 0 36px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+h1 { font-size: clamp(1.85rem, 3.5vw, 2.6rem); line-height: 1.2; margin: 0 0 14px; }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 760px; margin: 0 0 24px; }
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+.pillar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.92rem;
+}
+.pillar strong { display: block; color: var(--text); margin-bottom: 4px; }
+.pillar span { color: var(--muted); }
+.section-title { font-size: 1.45rem; margin: 36px 0 16px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card h2 { font-size: 1.18rem; margin: 0 0 8px; }
+.card p { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
+.meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.btn {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  color: var(--text);
+}
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #062218;
+}
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.badge-note {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+}
+.upgrade {
+  margin: 40px 0;
+  background: linear-gradient(135deg, #17232b 0%, #171d24 100%);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 14px;
+  padding: 26px;
+}
+.upgrade h2 { margin: 0 0 8px; font-size: 1.38rem; }
+.upgrade p { color: var(--muted); }
+.prose {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px;
+  margin: 28px 0;
+}
+.prose h2 { font-size: 1.2rem; margin-top: 22px; }
+.prose ul { color: var(--muted); }
+.prose p { color: var(--muted); }
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+  padding: 26px 0 36px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DMARC Report Inspector & Audit","applicationCategory":"BusinessApplication","operatingSystem":"Chrome, Microsoft Edge, Firefox","softwareVersion":"1.0.0","description":"Inspect DMARC XML, GZ & ZIP aggregate reports locally, spot spoofing IPs, and export 5-sheet Excel & A4 PDF audits.","url":"https://silentstudioco.github.io/browser-extensions/dmarc-inspector/","sameAs":[],"offers":{"@type":"Offer","price":"0.00","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/browser-extensions/">Silent <span>Software</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/browser-extensions/">Extensions</a>
+        <a href="/browser-extensions/#upgrade">Lifetime PRO</a>
+        <a href="/browser-extensions/privacy/">Privacy</a>
+        <a href="/browser-extensions/support/">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><a href="/browser-extensions/">Silent Software Extensions</a></div>
+      <h1>DMARC Report Inspector &amp; Audit - XML, GZ &amp; Excel</h1>
+      <p class="lead">Inspect DMARC XML, GZ &amp; ZIP aggregate reports locally, spot spoofing IPs, and export 5-sheet Excel &amp; A4 PDF audits.</p>
+      <div class="meta">Version v1.0.0 | Minimal MV3 permissions (storage) | 6 UI languages (EN, LT, DE, ES, FR, PL) | Free up to 3 report files/session</div>
+      <div class="actions">
+        <span class="badge-note">Chrome Web Store: In Queue</span>
+        <a class="btn" href="/browser-extensions/privacy/dmarc-inspector/">Privacy Policy</a>
+      </div>
+    </section>
+
+    <div class="prose">
+<p>DMARC Report Inspector &amp; Audit is a fast, privacy-first local security workspace that turns cryptic RFC 7489 DMARC aggregate XML, .xml.gz, and .zip reports into clear SPF/DKIM alignment tables, 5-sheet Microsoft Excel (.xlsx) workbooks, and executive A4 PDF security summaries right inside your browser.</p>
+<p>Crafted by Silent Software for system administrators, security analysts, email deliverability engineers, and managed service providers (MSPs), DMARC Report Inspector &amp; Audit lets you investigate unauthorized sending IPs and broken forwarding flows without uploading sensitive mail telemetry or domain reports to any external cloud service.</p>
+<h2>Key Features</h2>
+<ul><li><strong>100% Local XML, GZIP &amp; ZIP Ingestion</strong>: Drag and drop raw .xml, compressed .xml.gz / .gz, or multi-report .zip archives directly in memory with streaming 50 MB decompression limits and strict XML entity blocking.</li><li><strong>Smart Security Classification</strong>: Categorizes every sending record into Trusted Aligned, Forwarded / Partial Fail, or Unauthenticated Spoofing Candidate across both IPv4 and IPv6 sources.</li><li><strong>Duplicate-Free Aggregation</strong>: Filters duplicate reports by (org_name, domain, report_id) so overlapping archive drops never skew message totals or alignment percentages.</li><li><strong>Spreadsheet-Safe CSV &amp; 5-Sheet OpenXML .XLSX</strong>: Neutralizes spreadsheet formula triggers (=, +, -, @), enforces 32,767-character cell bounds, and builds Executive Summary, Domains, Source IPs, Failures Only, and Raw Records sheets.</li><li><strong>Free Session &amp; Optional Lifetime PRO</strong>: Inspect up to 3 report files per session and export filtered CSV records for free, or unlock 100+ file batch archives, Multi-Domain MSP posture rollups, 5-sheet .xlsx workbooks, and clean A4 print reports with a one-time Lifetime PRO license key.</li></ul>
+<h2>How to Use</h2>
+<ol><li>Click the DMARC Inspector toolbar icon and open the full-tab Inspector workspace (or click Demo XML for an instant sample).</li><li>Drag and drop your .xml, .xml.gz, or .zip aggregate report files into the local dropzone.</li><li>Filter by classification, disposition, domain, or IPv4/IPv6 address, then export your CSV report, 5-sheet Excel audit workbook, or A4 summary.</li></ol>
+      <h2>Local-First Architecture &amp; Privacy</h2>
+      <p>DMARC Report Inspector &amp; Audit decompresses and parses user-selected .xml, .xml.gz, and .zip aggregate reports strictly inside your browser memory within a 50 MB streaming safety cap. Zero mail logs, source IPs, or domain reports are ever uploaded to external servers. Read the full <a href="/browser-extensions/privacy/dmarc-inspector/">DMARC Report Inspector &amp; Audit Privacy Policy</a>.</p>
+      <h2>Common B2B Workflows</h2>
+      <p>dmarc report viewer | dmarc excel export | spf dkim alignment | email spoofing audit | dmarc xml parser | dmarc csv | msp dmarc summary</p>
+      <h2>Technical Guides &amp; References</h2>
+      <ul><li><a href="/browser-extensions/dmarc-inspector/dmarc-xml-to-excel/"><strong>Convert DMARC XML, GZ &amp; ZIP Reports to Excel (.xlsx) Offline</strong></a> - Convert IETF RFC 7489 DMARC aggregate reports (.xml, .xml.gz, .zip) into a sanitized 5-sheet Excel .xlsx workbook locally inside your browser with zero server uploads.</li><li><a href="/browser-extensions/dmarc-inspector/dmarc-spoofing-audit-checklist/"><strong>DMARC Spoofing &amp; Alignment Security Audit Checklist</strong></a> - Practical checklist for MSP IT teams and email deliverability engineers to classify spoofing, unaligned third-party senders, and forwarded overrides in RFC 7489 DMARC reports.</li><li><a href="/browser-extensions/dmarc-inspector/rfc-7489-alignment-guide/"><strong>IETF RFC 7489 SPF &amp; DKIM Identifier Alignment Guide</strong></a> - Engineering reference for IETF RFC 7489 relaxed vs strict DKIM (adkim) and SPF (aspf) identifier alignment, policy_evaluated fields, and safe XML parsing.</li></ul>
+    </div>
+
+    <section class="upgrade" id="upgrade">
+      <h2>Upgrade DMARC Report Inspector &amp; Audit to Lifetime PRO</h2>
+      <p>Audit up to 3 DMARC XML, .xml.gz, or .zip report files per session and export sanitized CSV records for free forever, or unlock 100+ file batch archives, MSP multi-domain rollups, 5-sheet Excel workbooks, and A4 print reports with a one-time payment of EUR 9.99 per extension.</p>
+      <p>Open the installed extension, click the key icon, then select <strong>Unlock Unlimited</strong> to buy a license for that extension.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Silent Software - Independent B2B Browser Tooling Studio. Local-first tools with zero page-data uploads.</p>
+      <p>Public Studio Support: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a> | <a href="/browser-extensions/privacy/">Privacy Policies</a> | <a href="/browser-extensions/support/">Support &amp; FAQ</a></p>
+    </div>
+  </footer>
+</body>
+</html>
